@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Campaign Constructor</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9f9f8; color: #1a1a1a; padding: 2rem; }
+.wrap { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 18px; font-weight: 500; margin-bottom: 1.5rem; }
+.label { font-size: 13px; color: #666; margin-bottom: 6px; display: block; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+select, input[type=text], input[type=number] { width: 100%; padding: 7px 10px; border: 0.5px solid #ddd; border-radius: 8px; font-size: 13px; background: #fff; }
+.card { background: #fff; border: 0.5px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.card-title { font-size: 12px; font-weight: 500; color: #888; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.tab-row { display: flex; gap: 4px; margin-bottom: 1rem; }
+.tab { padding: 6px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; border: 0.5px solid #ddd; background: transparent; color: #666; }
+.tab.active { background: #1a1a1a; color: #fff; border-color: transparent; }
+.formula-preview { background: #f4f4f3; border-radius: 8px; padding: 10px 14px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; color: #888; word-break: break-all; margin-top: 8px; }
+.formula-preview span { color: #1a1a1a; font-weight: 500; }
+.btn-primary { background: #1a1a1a; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; width: 100%; }
+.btn-secondary { background: transparent; border: 0.5px solid #ddd; border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: #1a1a1a; }
+.action-card { border: 0.5px solid #e5e5e5; border-radius: 12px; padding: 1.25rem; display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; background: #fff; }
+.action-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.icon-blue { background: #e8f0fe; }
+.icon-green { background: #e6f4ea; }
+.action-title { font-size: 14px; font-weight: 500; color: #1a1a1a; margin-bottom: 3px; }
+.action-desc { font-size: 12px; color: #888; line-height: 1.5; }
+.step-badge { display: inline-flex; align-items: center; justify-content: center; background: #f4f4f3; border: 0.5px solid #e5e5e5; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; font-weight: 500; color: #666; margin-right: 8px; flex-shrink: 0; }
+.step-header { display: flex; align-items: center; margin-bottom: 12px; font-size: 15px; font-weight: 500; }
+.params-summary { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; color: #888; background: #f4f4f3; border-radius: 8px; padding: 8px 12px; line-height: 1.8; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎯 TikTok Campaign Constructor</h1>
+
+  <div class="tab-row">
+    <button class="tab active" onclick="showTab('template')">Шаблон</button>
+    <button class="tab" onclick="showTab('packs')">Паки крео</button>
+    <button class="tab" onclick="showTab('ids')">Проставити ID</button>
+  </div>
+
+  <!-- TAB 1: Template -->
+  <div id="tab-template">
+    <div class="card">
+      <div class="step-header"><span class="step-badge">1</span>Параметри шаблону</div>
+      <div class="row3">
+        <div><label class="label">Платформа</label>
+          <select id="t-platform" onchange="updatePreview()"><option>W2W</option><option>ANDR</option></select></div>
+        <div><label class="label">GEO</label>
+          <select id="t-geo" onchange="updatePreview()"><option>US</option><option>US+MX+SP</option><option>Tier-1</option></select></div>
+        <div><label class="label">Тип бюджету</label>
+          <select id="t-budget" onchange="updatePreview()"><option>CBO</option><option>ABO</option></select></div>
+      </div>
+      <div class="row3">
+        <div><label class="label">Оптимізація</label>
+          <select id="t-opt" onchange="updatePreview()"><option>CPA</option><option>ROAS</option></select></div>
+        <div><label class="label">Bid $</label>
+          <input type="number" id="t-bid" value="50" oninput="updatePreview()" /></div>
+        <div><label class="label">Event</label>
+          <select id="t-event" onchange="updatePreview()">
+            <option>Purchase</option><option>pltv</option>
+            <option>New_Payer_168_40</option><option>New_Payer_24_8</option><option>New_Payer_24_14</option>
+          </select></div>
+      </div>
+      <div class="row3">
+        <div><label class="label">Landing</label>
+          <select id="t-landing" onchange="updatePreview()"><option>8</option><option>base</option><option>3</option><option>2</option><option>-</option></select></div>
+        <div><label class="label">Language</label>
+          <select id="t-lang" onchange="updatePreview()"><option>EN</option><option>ES</option></select></div>
+        <div><label class="label">Аудиторія</label>
+          <select id="t-aud" onchange="updatePreview()">
+            <option>Broad</option><option>Lookalike 1%</option><option>Lookalike 3%</option><option>Custom Audience</option>
+          </select></div>
+      </div>
+    </div>
+    <div class="formula-preview">
+      TT_<span id="pv-plat">W2W</span>_<span id="pv-geo">US</span>_<span id="pv-opt">CPA</span><span id="pv-bid">50</span>_<span id="pv-event">Purchase</span>_landing_<span id="pv-land">8</span>_<b>{пак_крео}</b>_<span id="pv-lang">EN</span>
+    </div>
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn-secondary" onclick="showTab('packs')">Далі: паки крео →</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: Packs -->
+  <div id="tab-packs" style="display:none">
+    <div class="card">
+      <div class="step-header"><span class="step-badge">2</span>Додати паки крео</div>
+      <p style="font-size:13px; color:#666; margin-bottom:16px; line-height:1.6;">
+        Скинь скріншот з папками прямо в чат — Claude розпізнає назви і додасть кампанії в Notion з поточними параметрами шаблону.
+      </p>
+      <div class="action-card">
+        <div class="action-icon icon-blue">📋</div>
+        <div>
+          <div class="action-title">Як це працює</div>
+          <div class="action-desc">
+            1. Вистав параметри шаблону на вкладці "Шаблон"<br>
+            2. Натисни кнопку нижче — Claude підтвердить параметри<br>
+            3. Скинь скріншот з папками — Claude додасть все в Notion
+          </div>
+        </div>
+      </div>
+      <div id="params-summary-box" style="display:none">
+        <div class="params-summary" id="params-summary"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-primary" onclick="showPacksReady()">Готовий прийняти скрін з папками</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: IDs -->
+  <div id="tab-ids" style="display:none">
+    <div class="card">
+      <div class="step-header"><span class="step-badge">3</span>Проставити Campaign ID</div>
+      <p style="font-size:13px; color:#666; margin-bottom:16px; line-height:1.6;">
+        Скинь скріншот зі списком кампаній де видно назву і ID — Claude знайде відповідні записи в Notion і проставить Campaign ID.
+      </p>
+      <div class="action-card">
+        <div class="action-icon icon-green">🔢</div>
+        <div>
+          <div class="action-title">Як це працює</div>
+          <div class="action-desc">
+            1. Натисни кнопку нижче — Claude підтвердить що чекає<br>
+            2. Скинь скрін з TikTok Ads Manager (назва + ID видно)<br>
+            3. Claude знайде записи і проставить Campaign ID
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-primary" onclick="showIdsReady()">Готовий прийняти скрін з ID</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(t) {
+  ['template','packs','ids'].forEach(id => {
+    document.getElementById('tab-'+id).style.display = id===t ? '' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((btn,i) => {
+    btn.classList.toggle('active', ['template','packs','ids'][i]===t);
+  });
+}
+
+function getParams() {
+  return {
+    plat: document.getElementById('t-platform').value,
+    geo: document.getElementById('t-geo').value,
+    budget: document.getElementById('t-budget').value,
+    opt: document.getElementById('t-opt').value,
+    bid: document.getElementById('t-bid').value,
+    event: document.getElementById('t-event').value,
+    landing: document.getElementById('t-landing').value,
+    lang: document.getElementById('t-lang').value,
+    aud: document.getElementById('t-aud').value,
+  };
+}
+
+function updatePreview() {
+  const p = getParams();
+  document.getElementById('pv-plat').textContent = p.plat;
+  document.getElementById('pv-geo').textContent = p.geo;
+  document.getElementById('pv-opt').textContent = p.opt;
+  document.getElementById('pv-bid').textContent = p.bid;
+  document.getElementById('pv-event').textContent = p.event;
+  document.getElementById('pv-land').textContent = p.landing;
+  document.getElementById('pv-lang').textContent = p.lang;
+}
+
+function showPacksReady() {
+  const p = getParams();
+  const summary = `Платформа: ${p.plat} | GEO: ${p.geo} | Бюджет: ${p.budget} | Оптимізація: ${p.opt} | Bid: $${p.bid} | Event: ${p.event} | Landing: ${p.landing} | Language: ${p.lang} | Аудиторія: ${p.aud}`;
+  document.getElementById('params-summary').textContent = summary;
+  document.getElementById('params-summary-box').style.display = '';
+  alert('Параметри збережено. Скидай скріншот з папками в чат — Claude додасть кампанії в Notion.');
+}
+
+function showIdsReady() {
+  alert('Готово. Скидай скріншот зі списком кампаній та їх ID — Claude знайде записи і проставить Campaign ID.');
+}
+</script>
+</body>
+</html>
